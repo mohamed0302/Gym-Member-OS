@@ -1,157 +1,211 @@
-🏋️ Gym Management System
+# Gym Management System
 
 A comprehensive gym management system built with Python and Tkinter, using CSV files for data storage.
 
-🚀 Features
-👥 Customer Management
-Add new customers through a quick form
-Automatic customer ID generation
-Full customer profile including:
-All personal details
-Edit customer information
-Freeze / Unfreeze accounts
-Soft delete system
-Customer table with search and filters
-View expired memberships
-View customers with debts
-🔁 Subscriptions & Renewals
-Create / edit / delete subscription plans
-Renew subscriptions with:
-Plan selection
-Payment tracking
-Automatic date calculation
-Automatic debt update
-Auto update customer status
-Payment tracking system
-Activity logging
-💳 Financial System
-Tracks:
-New subscriptions
-Renewals
-Debt payments
-Each customer has:
-Full payment history
-Transaction types
-Full financial reports:
-Daily income
-Monthly income
-Total income
-Actual income
-Expected income (debts)
-Net profit
-📉 Debt Management
-List customers with debts
-Partial debt payments supported
-Prevent negative balances
-Dashboard alerts for debts
-Debt reports
-⏳ Expiry Management
-Automatic customer status updates
-Expiry warning system using configurable expiry_warning_days
-Highlight customers close to expiration
-Dedicated expired customers list
-🕒 Attendance System
-Barcode-based check-in
-Manual customer ID input alternative
-Validate customer status before entry
-Stores:
-Date
-Time
-Customer ID
-Reports:
-Daily attendance
-Monthly attendance
-Customer attendance history
-🏷️ Barcode System
-Automatic barcode generation for each customer
-Save barcode images locally
-Regenerate barcodes
-Preview barcodes
-System-level printing support
-📊 Dashboard
-Displays:
-Total customers
-Expired memberships
-Customers with debts
-Revenue summary
-Privacy feature:
-Financial data hidden by default
-Toggle button to show/hide values
-📑 Reports & Export
-Financial reports
-Debt reports
-Attendance reports
-Expired memberships reports
-Export options:
-CSV (required)
-PDF (optional, can be added later)
-⚙️ Settings
-Gym name
-Currency settings
-Expiry warning days
-Automatic backup settings
-🧾 Activity Log
-Tracks all system actions:
-Add customer
-Renewal
-Payment
-Attendance
-Freeze / Unfreeze actions
-Dedicated log viewer
-💾 Backup System
-Automatic backup on startup
-Manual backup option
-Restore backups
-Keeps only latest N backups
-🏗️ Architecture
+## Key Features
+
+### 👥 Client Management
+- Add new clients through a quick single form
+- Automatic client ID generation
+- Full client profile including:
+  - All personal details
+  - Edit client information
+  - Freeze / Unfreeze account
+  - Soft delete system
+- Client table with search and filtering
+- View clients with expired memberships
+- View clients with outstanding debts
+
+### 🔁 Subscriptions & Renewals
+- Create / edit / delete subscription plans
+- Renew subscriptions with:
+  - Plan selection
+  - Payment amount
+  - Automatic date calculation
+  - Automatic debt updates
+- Automatic client status updates
+- Payment logging
+- Activity tracking
+
+### 💳 Financial System
+- Tracking:
+  - New subscriptions
+  - Renewals
+  - Debt payments
+- Per client:
+  - Full payment history
+  - Clear transaction types
+- Comprehensive reports:
+  - Daily income
+  - Monthly income
+  - Total revenue
+  - Actual revenue
+  - Expected revenue (debts)
+  - Net income
+
+### 📉 Debt Management
+- List of clients with outstanding debts
+- Allow partial debt payments
+- Prevent negative balances
+- Warning cards in dashboard
+- Debt reports
+
+### ⏳ Expiry Management
+- Automatic client status updates
+- Expiry alert system:
+  - Uses `expiry_warning_days` setting
+  - Highlights clients near expiry
+- Dedicated list for expired memberships
+
+### 🕒 Attendance System
+- Barcode-based check-in
+- Manual ID entry as fallback
+- Client status validation before entry
+- Stores:
+  - Date
+  - Time
+  - Client ID
+- Reports:
+  - Daily attendance
+  - Monthly attendance
+  - Per-client attendance history
+
+### 🏷️ Barcode System
+- Automatic barcode generation per client
+- Auto-save barcode images
+- Regenerate barcodes
+- Barcode preview
+- System-level barcode printing
+
+### 📊 Dashboard
+- Displays:
+  - Total clients
+  - Expired memberships
+  - Clients with debts
+  - Revenue summary
+- Privacy:
+  - All financial values hidden by default
+  - Toggle button to show/hide values
+
+### 📑 Reports & Export
+- Financial reports
+- Debt reports
+- Attendance reports
+- Expired membership reports
+- Export options:
+  - CSV (mandatory)
+  - PDF (optional - can be added later)
+
+### ⚙️ Settings
+- Gym name
+- Currency
+- Expiry warning days
+- Automatic backup settings
+
+### 🧾 Activity Log
+- Logs every action:
+  - Add client
+  - Renewal
+  - Payment
+  - Attendance
+  - Freeze / Unfreeze
+- Interface to view logs
+
+### 💾 Backup System
+- Automatic backup on startup
+- Manual backup button
+- Restore backup functionality
+- Keeps only last N backups
+
+## Architecture
+
+
 gym_system/
-├── data/            # Data layer (CSV handling)
-├── services/        # Business logic layer
-├── ui/              # Tkinter UI layer
-├── main.py          # Entry point
-├── requirements.txt # Dependencies
+├── data/ # Data access layer
+│ ├── clients.py
+│ ├── payments.py
+│ ├── attendance.py
+│ ├── subscriptions.py
+│ ├── settings.py
+│ └── activity_log.py
+│
+├── services/ # Business logic layer
+│ ├── client_service.py
+│ ├── finance_service.py
+│ ├── attendance_service.py
+│ ├── barcode_service.py
+│ ├── report_service.py
+│ └── backup_service.py
+│
+├── ui/ # User interface layer
+│ ├── dashboard.py
+│ ├── clients.py
+│ ├── client_profile.py
+│ ├── add_client.py
+│ ├── edit_client.py
+│ ├── renewal.py
+│ ├── pay_debt.py
+│ ├── barcode_viewer.py
+│ ├── attendance.py
+│ ├── finance.py
+│ ├── reports.py
+│ ├── settings.py
+│ ├── subscriptions.py
+│ ├── activity_log.py
+│ ├── backup.py
+│ └── constants.py
+│
+├── main.py
+├── requirements.txt
 └── README.md
-📌 Architecture Rules
-UI → Service → Data separation
-All calculations in service layer
-No hardcoded values
-No duplicated logic
-Clear error handling
-Backward compatibility support
-⚙️ Installation
-1. Install dependencies
+
+
+## Architectural Rules
+
+1. **UI → Service → Data**: UI never accesses CSV directly
+2. All calculations are centralized in service layer
+3. No hardcoded values
+4. No duplicated logic
+5. No UI logic inside data layer
+6. Clear error messages for users
+7. Backward compatibility for old files
+
+## Installation
+
+1. Install dependencies:
+```bash
 pip install -r requirements.txt
-2. Run the application
+Run the application:
 python main.py
-📂 Required Files
-clients.csv
-subscriptions.csv
-payments.csv
-attendance.csv
-activity_log.csv
-settings.csv
+Required Files
+clients.csv - Client data
+subscriptions.csv - Subscription plans
+payments.csv - Payment history
+attendance.csv - Attendance logs
+activity_log.csv - Activity logs
+settings.csv - System settings
 
 These files are created automatically on first run.
 
-📁 Auto Generated Folders
-barcodes/ → barcode images
-backups/ → system backups
-🧭 Usage
-Add new customer from dashboard
-Register attendance (barcode or manual ID)
-Renew subscriptions from customer list
-Pay debts from customer profile
-View reports section
-Manage backups
-🛠️ Tech Stack
+Auto-Generated Folders
+barcodes/ - Barcode images folder
+backups/ - Backup files folder
+Usage
+Add Client: From dashboard or clients menu
+Attendance Check-in: From attendance menu (manual or barcode)
+Renew Subscription: Clients → Renew Subscription
+Pay Debt: Clients → Pay Debt
+View Reports: Reports section
+Backup System: Backup section
+Technical Features
 Python 3.7+
-Tkinter (ttk)
-Pandas
-python-barcode
-Pillow
-📄 License
+Tkinter (ttk) UI framework
+Pandas for data handling
+python-barcode for barcode generation
+Pillow for image processing
+License
 
-Developed by Mohamed Ehab Qassem
+Mohamed Ehab Kassem
 -----------------------------------------------------------------------------------
 # نظام إدارة الجيم - Gym Management System
 
